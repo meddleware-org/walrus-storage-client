@@ -225,7 +225,8 @@ export function relayAuthFetch(
     if (!value || target.origin !== relayOrigin) return globalThis.fetch(url, init)
     // A token over plain http would cross the network in the clear: refuse (the relay host is checked at creation, this guards a later redirect-like URL).
     if (target.protocol !== 'https:' && !isLoopbackHost(target.hostname)) {
-      throw new Error(`walrus-storage-client: refusing to send auth token over non-https URL (${href})`)
+      // The origin only: the full address can carry a user name, a password or a query key (CONF lens: never echo an address).
+      throw new Error(`walrus-storage-client: refusing to send auth token over non-https URL (${target.origin})`)
     }
     // A Request keeps its own headers (init.headers, when given, adds to or overrides them), so
     // passing `headers` below never drops what the caller built the Request with.

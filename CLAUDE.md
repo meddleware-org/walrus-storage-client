@@ -114,7 +114,7 @@ Every file has a header and every declaration a TSDoc comment (private declarati
 
 - The audit: [`docs/audit/walrus-storage-client-audit.md`](docs/audit/walrus-storage-client-audit.md).
 - How to propose a change: [`CONTRIBUTING.md`](CONTRIBUTING.md).
-- Consumers (all at `^0.0.35`): `walrus-storage-kit`, `walrus-storage-ui`, `token-issuance-ui`, `sealed-storage-ui`, `docs-site` and `dev-site`; release them after this package. The access-proof
+- Consumers (ranges are in their own `package.json`): `walrus-storage-kit`, `walrus-storage-ui`, `token-issuance-ui`, `sealed-storage-ui`, `docs-site` and `dev-site`; release them after this package. The access-proof
   protocol: `access-gate-gateway-client`; the Move package the localnet deploys: `access-gate-sui`.
 
 ## Deferred documentation — NOT for the `docs.` website (planned here per Part 0.4)

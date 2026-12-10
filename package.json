@@ -1,6 +1,6 @@
 {
   "name": "@meddleware/walrus-storage-client",
-  "version": "0.0.36",
+  "version": "0.0.37",
   "homepage": "https://docs.meddleware.co.uk/blockchain/sui/walrus-storage/",
   "type": "module",
   "description": "Walrus decentralised storage client and asset management utilities for Sui applications.",
@@ -58,8 +58,8 @@
     "@meddleware/access-gate-gateway-client": "^0.0.23"
   },
   "devDependencies": {
-    "@mysten/sui": "^2.35.0",
-    "@mysten/walrus": "~1.2.32",
+    "@mysten/sui": "^3.1.1",
+    "@mysten/walrus": "^2.0.4",
     "@types/node": "~26.6.5",
     "eslint": "^10.11.0",
     "jiti": "^2.7.0",
@@ -80,7 +80,7 @@
     "not dead"
   ],
   "peerDependencies": {
-    "@mysten/sui": "^2.33.2",
-    "@mysten/walrus": "~1.2.32"
+    "@mysten/sui": "^3.0.0",
+    "@mysten/walrus": "^2.0.4"
   }
 }

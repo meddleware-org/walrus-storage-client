@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.37] - 2026-12-10
+
+### Fixed
+
+- The guard that refuses to send the auth token over plain http names the origin only, not the whole request address (it could carry a user name, password or query key).
+
+### Changed
+
+- Peer dependencies `@mysten/sui` `^3.0.0` and `@mysten/walrus` `^2.0.4` (they were `^2.33.2` and `~1.2.32`); developed and tested on sui 3.1.2 and walrus 2.0.5. A breaking change for consumers, who move together (FU-0229, D169); no source change was needed (type-check, 140 tests, build and lint pass).
+
+### Security
+
+- `package-lock.json`: minimatch 11.0.12 (the low advisory GHSA-3924-r96c-gp9w covered 11.0.6 to 11.0.9); `npm audit` reports 0 vulnerabilities.
+
 ## [0.0.36] - 2026-11-27
 
 ### Changed
@@ -46,9 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Renamed from `walrus-client` to `walrus-storage-client` (workspace naming convention, `docs/architecture/ADR-0003-naming.md`). No code change beyond names, paths, hostnames and dependency names; the history below keeps the old names.
 
-## [Unreleased]
-
-### Fixed
+### Fixed (CI and test only)
 
 - Localnet harness (CI and test only; nothing in the published package changed): the nightly "Integration
   (localnet)" run was red on 2026-10-21 and 2026-10-22 with `Insufficient balance of …::wal::WAL … Required: 16,
