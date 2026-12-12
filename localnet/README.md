@@ -20,7 +20,7 @@ scripts/down.sh  ──►  tears both down  (--clean also removes generated con
 
 The upstream `docker/local-testbed` is cloned (shallow, pinned) rather than re-authored here, so the
 storage-node topology tracks upstream. The checkout is pinned by commit SHA (`WALRUS_REPO_REF`, default
-the commit of `testnet-v1.56.0`; see "Upstream ref and images" below).
+the commit of `testnet-v1.61.0`; see "Upstream ref and images" below).
 
 ## Prerequisites
 
@@ -104,9 +104,9 @@ Everything the harness pulls is pinned by an immutable reference (tags can be mo
 
 | What | Pin | Override |
 | --- | --- | --- |
-| `MystenLabs/walrus` checkout (scripts, `docker/local-testbed`, contracts) | commit `a1899b9…` = tag `testnet-v1.56.0` | `WALRUS_REPO_REF` |
-| walrus-service image | `mysten/walrus-service:testnet-v1.56.0@sha256:d4bf4ed…` | `WALRUS_IMAGE_NAME` (or `WALRUS_RELEASE_TAG`, which drops the digest) |
-| upload-relay image | `mysten/walrus-upload-relay:testnet-v1.58.1@sha256:f8d3a10…` | `WALRUS_RELAY_IMAGE` |
+| `MystenLabs/walrus` checkout (scripts, `docker/local-testbed`, contracts) | commit `4d3fb2e…` = tag `testnet-v1.61.0` | `WALRUS_REPO_REF` |
+| walrus-service image | `mysten/walrus-service:testnet-v1.61.0@sha256:d6bee62…` | `WALRUS_IMAGE_NAME` (or `WALRUS_RELEASE_TAG`, which drops the digest) |
+| upload-relay image | `mysten/walrus-upload-relay:testnet-v1.61.0@sha256:f8ed47b…` | `WALRUS_RELAY_IMAGE` |
 | aggregator image | the walrus-service image above | `WALRUS_IMAGE_NAME` |
 | Sui node image (`sui-localnet`) | `mysten/sui-tools:mainnet-v1.85.2@sha256:3809955…` | `SUI_TOOLS_IMAGE` |
 
@@ -134,6 +134,6 @@ refs/tags/<tag>`, and the image's index digest from the registry).
 2. **Testbed docker network name** — auto-detected as `local*testbed*`; override `LOCAL_TESTBED_NETWORK`
    if yours differs (standard: `local-testbed_testbed-network`).
 3. **Deploy-outputs volume name** — auto-detected as `*walrus-deploy-outputs*`.
-4. **Relay image** — `WALRUS_RELAY_IMAGE` (default: the digest-pinned `testnet-v1.58.1`) must exist for `mysten/walrus-upload-relay`.
+4. **Relay image** — `WALRUS_RELAY_IMAGE` (default: the digest-pinned `testnet-v1.61.0`) must exist for `mysten/walrus-upload-relay`.
 
 The suites themselves are network-shape agnostic — they read only `.env.localnet`.

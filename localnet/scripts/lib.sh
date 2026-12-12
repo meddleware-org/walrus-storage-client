@@ -21,12 +21,14 @@ LN_ENV_FILE="${LN_ROOT}/.env.localnet"                  # the contract every sui
 # refs/tags/<tag>). To move to another release, change the three defaults together (tag, SHA,
 # image digest), or override WALRUS_REPO_REF / WALRUS_RELEASE_TAG / WALRUS_IMAGE_NAME for a one-off.
 WALRUS_REPO_URL="${WALRUS_REPO_URL:-https://github.com/MystenLabs/walrus.git}"
-WALRUS_RELEASE_TAG="${WALRUS_RELEASE_TAG:-testnet-v1.56.0}"
-WALRUS_RELEASE_SHA="a1899b94faa34fd8e995ce25560f6cd84d91ba45"          # MystenLabs/walrus @ testnet-v1.56.0
-WALRUS_RELEASE_IMAGE_DIGEST="sha256:d4bf4edce809458ffc2333dec1d1202730674d71bd044248c5a2c0c35ffd9d27" # mysten/walrus-service:testnet-v1.56.0
+# The default release (the testnet release the platform runs, 2026-12-12; Sui 1.85 refuses the contracts of testnet-v1.56.0, whose `display::new` now aborts).
+WALRUS_DEFAULT_TAG="testnet-v1.61.0"
+WALRUS_RELEASE_TAG="${WALRUS_RELEASE_TAG:-${WALRUS_DEFAULT_TAG}}"
+WALRUS_RELEASE_SHA="4d3fb2ea77a672eb460f109040b798cc2b925714"          # MystenLabs/walrus @ testnet-v1.61.0
+WALRUS_RELEASE_IMAGE_DIGEST="sha256:d6bee62b811483aba64018ca275c489e3a266c0962160dc4d2aa7409103998ea" # mysten/walrus-service:testnet-v1.61.0
 # The checkout ref: the pinned SHA while the release tag is the default; a non-default tag is used
 # as given (no SHA is known for it).
-if [ "${WALRUS_RELEASE_TAG}" = "testnet-v1.56.0" ]; then
+if [ "${WALRUS_RELEASE_TAG}" = "${WALRUS_DEFAULT_TAG}" ]; then
   WALRUS_REPO_REF="${WALRUS_REPO_REF:-${WALRUS_RELEASE_SHA}}"
   WALRUS_IMAGE_DIGEST_SUFFIX="@${WALRUS_RELEASE_IMAGE_DIGEST}"
 else
