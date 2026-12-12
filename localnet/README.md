@@ -108,7 +108,7 @@ Everything the harness pulls is pinned by an immutable reference (tags can be mo
 | walrus-service image | `mysten/walrus-service:testnet-v1.56.0@sha256:d4bf4ed…` | `WALRUS_IMAGE_NAME` (or `WALRUS_RELEASE_TAG`, which drops the digest) |
 | upload-relay image | `mysten/walrus-upload-relay:testnet-v1.58.1@sha256:f8d3a10…` | `WALRUS_RELAY_IMAGE` |
 | aggregator image | the walrus-service image above | `WALRUS_IMAGE_NAME` |
-| Sui node image (`sui-localnet`) | `mysten/sui-tools:mainnet-v1.82.3@sha256:9dbefdc…` | `SUI_TOOLS_IMAGE` |
+| Sui node image (`sui-localnet`) | `mysten/sui-tools:mainnet-v1.85.2@sha256:3809955…` | `SUI_TOOLS_IMAGE` |
 
 The upstream compose runs the Sui node from the **floating** `mysten/sui-tools:mainnet` tag; `testbed.override.yml`
 replaces it with the digest above. The floating tag was the cause of the red nightlies of 2026-10-21/22: it moved
